@@ -7,11 +7,11 @@ assert.equal(menu.length, 7, 'El menú debe contener siete días');
 assert.ok(allMeals.length > 0, 'El menú no puede estar vacío');
 assert.equal(new Set(allMeals.map((meal) => meal.id)).size, allMeals.length, 'Los identificadores de comida deben ser únicos');
 
-const dates = [new Date('2026-10-25T12:00:00Z'), new Date('2026-10-26T12:00:00Z')];
-assert.equal(getIsoWeekKey(dates[0]), '2026-W43');
-assert.equal(getIsoWeekKey(dates[1]), '2026-W44');
-assert.equal(weeklyAudit.weekKey, '2026-W44');
-assert.equal(weeklyAudit.reviewedOn, '2026-10-26');
+const dates = [new Date('2026-11-29T12:00:00Z'), new Date('2026-11-30T12:00:00Z')];
+assert.equal(getIsoWeekKey(dates[0]), '2026-W48');
+assert.equal(getIsoWeekKey(dates[1]), '2026-W49');
+assert.equal(weeklyAudit.weekKey, '2026-W49');
+assert.equal(weeklyAudit.reviewedOn, '2026-11-30');
 assert.equal(weeklyAudit.mealsReviewed, allMeals.length, 'La revisión semanal debe cubrir todas las comidas');
 assert.equal(weeklyAudit.retainedRecommendations, allMeals.length, 'Las comidas sin alternativa compatible deben conservar su recomendación');
 assert.equal(weeklyAudit.newRecommendations, 0, 'No se deben publicar recomendaciones incompatibles');
